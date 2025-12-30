@@ -5,6 +5,7 @@ import { vocabularyService } from '../../services/vocabularyService';
 import { progressService } from '../../services/progressService';
 import { VocabularyWord, DifficultyLevel } from '../../types/types';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { wp, hp, Spacing, FontSize, moderateScale } from '../../utils/responsive';
 
 const VocabularyScreen: React.FC = () => {
     const theme = useTheme();
@@ -205,106 +206,112 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     searchBar: {
-        margin: 16,
+        margin: Spacing.regular,
         elevation: 2,
     },
     filtersContainer: {
-        paddingHorizontal: 16,
-        marginBottom: 8,
+        paddingHorizontal: Spacing.regular,
+        marginBottom: Spacing.small,
     },
     filterLabel: {
-        marginBottom: 8,
+        marginBottom: Spacing.small,
         fontWeight: 'bold',
+        fontSize: FontSize.small,
     },
     chipsContainer: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        gap: 8,
+        gap: Spacing.small,
     },
     filterChip: {
-        marginRight: 4,
+        marginRight: Spacing.tiny,
     },
     listContainer: {
-        padding: 16,
-        paddingBottom: 80,
+        padding: Spacing.regular,
+        paddingBottom: hp(10),
     },
     wordCard: {
-        marginBottom: 16,
+        marginBottom: Spacing.regular,
         elevation: 3,
     },
     wordHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'flex-start',
-        marginBottom: 12,
+        marginBottom: Spacing.medium,
     },
     wordTitleContainer: {
         flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
+        gap: Spacing.small,
         flexWrap: 'wrap',
     },
     wordText: {
         fontWeight: 'bold',
         color: '#1a1a1a',
+        fontSize: FontSize.large,
     },
     difficultyChip: {
-        height: 28,
+        height: moderateScale(28),
     },
     checkButton: {
-        padding: 4,
+        padding: Spacing.tiny,
     },
     meaningContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
-        marginBottom: 12,
-        paddingVertical: 8,
-        paddingHorizontal: 12,
+        gap: Spacing.small,
+        marginBottom: Spacing.medium,
+        paddingVertical: Spacing.small,
+        paddingHorizontal: Spacing.medium,
         backgroundColor: '#F5F3FF',
-        borderRadius: 8,
+        borderRadius: moderateScale(8),
     },
     tamilMeaning: {
         color: '#6200EE',
         fontWeight: '600',
+        fontSize: FontSize.regular,
     },
     categoryContainer: {
-        marginBottom: 12,
+        marginBottom: Spacing.medium,
     },
     categoryChip: {
         alignSelf: 'flex-start',
         backgroundColor: '#E3F2FD',
     },
     exampleContainer: {
-        padding: 12,
+        padding: Spacing.medium,
         backgroundColor: '#FAFAFA',
-        borderRadius: 8,
-        borderLeftWidth: 3,
+        borderRadius: moderateScale(8),
+        borderLeftWidth: moderateScale(3),
         borderLeftColor: '#6200EE',
     },
     exampleLabel: {
         fontWeight: 'bold',
-        marginBottom: 4,
+        marginBottom: Spacing.tiny,
         opacity: 0.7,
+        fontSize: FontSize.small,
     },
     exampleText: {
         fontStyle: 'italic',
-        lineHeight: 20,
+        lineHeight: moderateScale(20),
+        fontSize: FontSize.medium,
     },
     emptyContainer: {
         alignItems: 'center',
         justifyContent: 'center',
-        paddingVertical: 48,
+        paddingVertical: hp(6),
     },
     emptyText: {
-        marginTop: 16,
+        marginTop: Spacing.regular,
         color: '#999',
+        fontSize: FontSize.regular,
     },
     fab: {
         position: 'absolute',
-        right: 16,
-        bottom: 16,
+        right: Spacing.regular,
+        bottom: Spacing.regular,
     },
 });
 

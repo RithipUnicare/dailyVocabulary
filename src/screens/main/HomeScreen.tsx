@@ -6,6 +6,7 @@ import { dailyWordService } from '../../services/dailyWordService';
 import { progressService } from '../../services/progressService';
 import { DailyWord, UserProgress } from '../../types/types';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { wp, hp, Spacing, FontSize, moderateScale } from '../../utils/responsive';
 
 const HomeScreen: React.FC = () => {
     const theme = useTheme();
@@ -192,7 +193,7 @@ const HomeScreen: React.FC = () => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding: 16,
+        padding: Spacing.regular,
     },
     centerContainer: {
         flex: 1,
@@ -200,109 +201,118 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     welcomeCard: {
-        marginBottom: 16,
+        marginBottom: Spacing.regular,
         elevation: 2,
     },
     welcomeHeader: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 12,
-        marginBottom: 8,
+        gap: Spacing.medium,
+        marginBottom: Spacing.small,
     },
     welcomeTitle: {
         fontWeight: 'bold',
         flex: 1,
+        fontSize: FontSize.large,
     },
     welcomeSubtitle: {
         opacity: 0.7,
-        marginTop: 4,
+        marginTop: Spacing.tiny,
+        fontSize: FontSize.medium,
     },
     dailyWordCard: {
-        marginBottom: 16,
+        marginBottom: Spacing.regular,
         elevation: 4,
         backgroundColor: '#F5F3FF',
     },
     dailyWordHeader: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 12,
-        marginBottom: 16,
+        gap: Spacing.medium,
+        marginBottom: Spacing.regular,
     },
     dailyWordTitle: {
         fontWeight: 'bold',
         color: '#6200EE',
+        fontSize: FontSize.large,
     },
     wordContainer: {
         alignItems: 'center',
-        paddingVertical: 16,
+        paddingVertical: Spacing.regular,
     },
     word: {
         fontWeight: 'bold',
         color: '#6200EE',
-        marginBottom: 12,
+        marginBottom: Spacing.medium,
+        fontSize: FontSize.huge,
     },
     meaningChip: {
         backgroundColor: '#EDE7F6',
     },
     exampleContainer: {
-        marginTop: 16,
-        padding: 12,
+        marginTop: Spacing.regular,
+        padding: Spacing.medium,
         backgroundColor: '#FFFFFF',
-        borderRadius: 8,
-        borderLeftWidth: 4,
+        borderRadius: moderateScale(8),
+        borderLeftWidth: moderateScale(4),
         borderLeftColor: '#6200EE',
     },
     exampleLabel: {
         fontWeight: 'bold',
-        marginBottom: 4,
+        marginBottom: Spacing.tiny,
         textTransform: 'uppercase',
         opacity: 0.7,
+        fontSize: FontSize.small,
     },
     example: {
         fontStyle: 'italic',
-        lineHeight: 24,
+        lineHeight: moderateScale(24),
+        fontSize: FontSize.medium,
     },
     progressCard: {
-        marginBottom: 16,
+        marginBottom: Spacing.regular,
         elevation: 2,
     },
     progressTitle: {
         fontWeight: 'bold',
-        marginBottom: 20,
+        marginBottom: Spacing.large,
         textAlign: 'center',
+        fontSize: FontSize.large,
     },
     statsGrid: {
         flexDirection: 'row',
         justifyContent: 'space-around',
         flexWrap: 'wrap',
-        gap: 12,
+        gap: Spacing.medium,
     },
     statBox: {
         alignItems: 'center',
-        padding: 16,
-        minWidth: 100,
+        padding: Spacing.regular,
+        minWidth: wp(25),
     },
     statNumber: {
         fontWeight: 'bold',
-        marginVertical: 8,
+        marginVertical: Spacing.small,
     },
     statLabel: {
         textAlign: 'center',
         opacity: 0.7,
+        fontSize: FontSize.small,
     },
     actionsContainer: {
-        marginBottom: 16,
+        marginBottom: Spacing.regular,
     },
     actionsTitle: {
         fontWeight: 'bold',
-        marginBottom: 12,
+        marginBottom: Spacing.medium,
+        fontSize: FontSize.regular,
     },
     actionButton: {
-        marginBottom: 8,
+        marginBottom: Spacing.small,
     },
     logoutButton: {
-        marginBottom: 32,
-        paddingVertical: 6,
+        marginBottom: Spacing.extraLarge,
+        paddingVertical: Spacing.small,
     },
 });
 

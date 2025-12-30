@@ -85,7 +85,7 @@ const ProfileScreen: React.FC = () => {
                             {user.name}
                         </Text>
                         <Text variant="bodyMedium" style={styles.role}>
-                            {user.roles.replace('ROLE_', '')}
+                            {user.roles?.replace('ROLE_', '')}
                         </Text>
                     </Card.Content>
                 </Card>
