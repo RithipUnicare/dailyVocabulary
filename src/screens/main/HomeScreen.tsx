@@ -155,7 +155,7 @@ const HomeScreen: React.FC = () => {
             )}
 
             {/* Quick Actions */}
-            <View style={styles.actionsContainer}>
+            {/* <View style={styles.actionsContainer}>
                 <Text variant="titleMedium" style={styles.actionsTitle}>
                     Quick Actions
                 </Text>
@@ -175,7 +175,7 @@ const HomeScreen: React.FC = () => {
                 >
                     Take a Quiz
                 </Button>
-            </View>
+            </View> */}
 
             {/* Logout Button */}
             <Button

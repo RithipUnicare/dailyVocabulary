@@ -192,7 +192,7 @@ const ProfileScreen: React.FC = () => {
                         style={styles.actionButton}
                         loading={refreshing}
                     >
-                        Refresh Data
+                        Refresh Profile
                     </Button>
 
                     <Button
