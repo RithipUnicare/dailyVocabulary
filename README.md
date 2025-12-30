@@ -1,97 +1,225 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Daily Vocabulary App 📚
 
-# Getting Started
+A beautiful React Native mobile application for learning English vocabulary with Tamil meanings. Features daily words, quizzes, progress tracking, and more!
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## ✨ Features
 
-## Step 1: Start Metro
+### 🔐 Authentication
+- Secure login and signup with JWT tokens
+- Persistent authentication with AsyncStorage
+- Mobile number-based authentication
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 📖 Vocabulary Learning
+- Browse all vocabulary words
+- Search and filter by difficulty (Easy, Medium, Hard)
+- View Tamil meanings (தமிழ் பொருள்)
+- Example sentences for each word
+- Mark words as learned
+- Category-based organization
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 📅 Daily Word
+- Get a new word every day
+- Tamil translation included
+- Example usage in sentences
 
-```sh
-# Using npm
-npm start
+### 🧠 Interactive Quiz
+- Test your vocabulary knowledge
+- Multiple choice questions
+- Progress tracking during quiz
+- Detailed results with percentage
+- Best score tracking
 
-# OR using Yarn
-yarn start
+### 📊 Progress Tracking
+- Track learned words count
+- Monitor quiz attempts
+- View your best scores
+- Visual statistics dashboard
+
+### 👤 User Profile
+- View personal information
+- See learning statistics
+- Manage account settings
+
+## 🚀 Technology Stack
+
+- **Framework:** React Native 0.83.1
+- **Language:** TypeScript
+- **Navigation:** React Navigation 7.x
+- **UI Library:** React Native Paper 5.x
+- **Icons:** React Native Vector Icons
+- **HTTP Client:** Axios
+- **State Management:** React Context API
+- **Storage:** AsyncStorage
+- **Splash Screen:** React Native Bootsplash
+
+## 📱 Screenshots
+
+_Beautiful Material Design UI with Tamil language support!_
+
+## 🛠️ Setup and Installation
+
+### Prerequisites
+- Node.js >= 20
+- React Native development environment
+- Android Studio (for Android) or Xcode (for iOS)
+
+### Installation Steps
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd dailyVocabulary
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Install iOS dependencies** (macOS only)
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+4. **Run the app**
+   
+   For Android:
+   ```bash
+   npm run android
+   ```
+   
+   For iOS:
+   ```bash
+   npm run ios
+   ```
+
+## 🔧 Configuration
+
+### API Base URL
+Update the base URL in `src/services/apiClient.ts`:
+```typescript
+const BASE_URL = 'https://app.undefineddevelopers.online/daytoday';
 ```
 
-## Step 2: Build and run your app
+### Test Credentials
+- **Mobile Number:** 9999999999
+- **Password:** superadmin123
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 📂 Project Structure
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```
+dailyVocabulary/
+├── android/                 # Android native code
+├── ios/                     # iOS native code
+├── src/
+│   ├── context/            # React Context (Auth)
+│   ├── navigation/         # Navigation configuration
+│   ├── screens/            # All app screens
+│   │   ├── auth/          # Login, Signup
+│   │   └── main/          # Home, Vocabulary, Quiz, Profile
+│   ├── services/           # API services
+│   │   ├── apiClient.ts
+│   │   ├── authService.ts
+│   │   ├── vocabularyService.ts
+│   │   ├── quizService.ts
+│   │   ├── progressService.ts
+│   │   └── ...
+│   └── types/              # TypeScript type definitions
+├── assets/                  # Images, logos, splash screens
+├── App.tsx                  # Root component
+└── package.json
 ```
 
-### iOS
+## 🎨 Design Philosophy
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+- **Material Design** principles for consistent UI
+- **Tamil language support** for accessibility
+- **Color-coded elements** for better UX (difficulty badges, stats)
+- **Responsive layouts** that work on all screen sizes
+- **Pull-to-refresh** on all data screens
+- **Loading states** for better user feedback
+- **Empty states** with helpful messages
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## 📚 API Endpoints
 
-```sh
-bundle install
-```
+All endpoints are documented in `API_IMPLEMENTATION.md`:
+- `/auth/signup` - User registration
+- `/auth/login` - User authentication
+- `/user/profile` - Get user details
+- `/vocabulary` - Get all words
+- `/vocabulary/:id/meaning` - Get word meaning
+- `/quiz/start` - Start a quiz
+- `/quiz/submit` - Submit quiz answers
+- `/progress` - Get learning progress
+- `/progress/word/:id` - Mark word as learned
+- `/daily-word` - Get word of the day
+- `/sentence/generate` - Generate sentences
 
-Then, and every time you update your native dependencies, run:
+## 🔐 Security
 
-```sh
-bundle exec pod install
-```
+- JWT token-based authentication
+- Secure token storage with AsyncStorage
+- Automatic token inclusion in API requests
+- Token refresh handling on 401 errors
+- Secure logout with token cleanup
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## 🌟 Key Features Implemented
 
-```sh
-# Using npm
-npm run ios
+✅ Complete authentication flow  
+✅ Vocabulary browser with search and filters  
+✅ Interactive quiz system  
+✅ Progress tracking and statistics  
+✅ User profile management  
+✅ Daily word feature  
+✅ Beautiful splash screen  
+✅ Tamil language support  
+✅ Material Design UI  
+✅ TypeScript for type safety  
 
-# OR using Yarn
-yarn ios
-```
+## 📖 Documentation
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+- **API Implementation:** See `API_IMPLEMENTATION.md`
+- **Bootsplash Setup:** See `BOOTSPLASH_IMPLEMENTATION.md`
+- **Postman Collection:** Import the provided collection for API testing
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 🤝 Contributing
 
-## Step 3: Modify your app
+Contributions are welcome! Please follow these steps:
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-Now that you have successfully run the app, let's make changes!
+## 📄 License
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+This project is private and proprietary.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 👨‍💻 Developer
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Developed with ❤️ for Tamil vocabulary learners
 
-## Congratulations! :tada:
+## 🐛 Known Issues
 
-You've successfully run and modified your React Native App. :partying_face:
+None currently. Report issues in the issue tracker.
 
-### Now what?
+## 🗺️ Roadmap
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- [ ] Sentence generator UI
+- [ ] Offline mode support
+- [ ] Push notifications for daily words
+- [ ] Social sharing features
+- [ ] Leaderboards
+- [ ] Achievements system
+- [ ] Word pronunciation audio
+- [ ] Dark mode theme
 
-# Troubleshooting
+## 📞 Support
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+For support, please contact the development team.
 
-# Learn More
+---
 
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+**Last Updated:** December 30, 2025  
+**Version:** 1.0.0  
+**React Native Version:** 0.83.1
